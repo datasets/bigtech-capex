@@ -1,0 +1,243 @@
+{
+  "name": "bigtech-capex",
+  "title": "Big Tech capital spending",
+  "description": "What Alphabet, Amazon, Meta and Microsoft spend on data centres, servers and other property and equipment, every quarter since 2018. In the third quarter of 2026 they spent $202 billion, three times their spending in all of 2018.",
+  "keywords": [
+    "big tech capex",
+    "ai capital spending",
+    "data center spending",
+    "hyperscaler capex",
+    "microsoft alphabet amazon meta capex",
+    "capital expenditure by quarter"
+  ],
+  "licenses": [
+    {
+      "name": "US-PD",
+      "title": "Public domain: data from SEC EDGAR filings via the SEC's XBRL API (US federal government).",
+      "path": "https://www.sec.gov/privacy#dissemination"
+    }
+  ],
+  "sources": [
+    {
+      "title": "US Securities and Exchange Commission, EDGAR XBRL company-concept API (10-Q and 10-K cash flow statements)",
+      "path": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces"
+    },
+    {
+      "title": "Alphabet: us-gaap PaymentsToAcquirePropertyPlantAndEquipment",
+      "path": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001652044/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment.json"
+    },
+    {
+      "title": "Amazon: us-gaap PaymentsToAcquireProductiveAssets",
+      "path": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001018724/us-gaap/PaymentsToAcquireProductiveAssets.json"
+    },
+    {
+      "title": "Meta: us-gaap PaymentsToAcquirePropertyPlantAndEquipment",
+      "path": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001326801/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment.json"
+    },
+    {
+      "title": "Microsoft: us-gaap PaymentsToAcquirePropertyPlantAndEquipment",
+      "path": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000789019/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment.json"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "weekly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 120,
+    "gate": {
+      "resources": {
+        "bigtech-capex-quarterly": {
+          "minRows": 140,
+          "key": [
+            "company",
+            "quarter"
+          ]
+        },
+        "bigtech-capex-annual": {
+          "key": [
+            "year",
+            "company"
+          ]
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "path": "data/bigtech-capex-quarterly.csv",
+      "name": "bigtech-capex-quarterly",
+      "title": "Capital spending by company and calendar quarter (US dollars)",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "company",
+          "quarter"
+        ],
+        "fields": [
+          {
+            "name": "company",
+            "type": "string",
+            "description": "Alphabet, Amazon, Meta or Microsoft.",
+            "constraints": {
+              "enum": [
+                "Alphabet",
+                "Amazon",
+                "Meta",
+                "Microsoft"
+              ]
+            }
+          },
+          {
+            "name": "quarter",
+            "type": "string",
+            "description": "Calendar quarter in which the period ends, e.g. 2026-Q3."
+          },
+          {
+            "name": "quarter_end",
+            "type": "date",
+            "description": "Last day of the quarter."
+          },
+          {
+            "name": "capex_usd",
+            "type": "integer",
+            "description": "Cash paid for property and equipment in the quarter, from the cash flow statement.",
+            "unit": "US dollars"
+          },
+          {
+            "name": "method",
+            "type": "string",
+            "description": "'reported' where a filing gives the three-month figure; 'derived' where it is year-to-date minus the previous year-to-date (Q4 = full year minus nine months).",
+            "constraints": {
+              "enum": [
+                "reported",
+                "derived"
+              ]
+            }
+          },
+          {
+            "name": "accession",
+            "type": "string",
+            "description": "SEC accession number of the filing the figure (or its year-to-date total) comes from."
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/bigtech-capex-annual.csv",
+      "name": "bigtech-capex-annual",
+      "title": "Capital spending by company and calendar year (US dollars)",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year",
+          "company"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Calendar year."
+          },
+          {
+            "name": "company",
+            "type": "string",
+            "description": "Alphabet, Amazon, Meta or Microsoft.",
+            "constraints": {
+              "enum": [
+                "Alphabet",
+                "Amazon",
+                "Meta",
+                "Microsoft"
+              ]
+            }
+          },
+          {
+            "name": "capex_usd",
+            "type": "integer",
+            "description": "Sum of the calendar quarters.",
+            "unit": "US dollars"
+          },
+          {
+            "name": "quarters",
+            "type": "integer",
+            "description": "Quarters included (4, except the latest year)."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "capex-by-quarter",
+      "title": "Big Tech spent $202 billion on data centres and equipment in one quarter, three times its spending in all of 2018",
+      "description": "Quarterly capital spending by Alphabet, Amazon, Meta and Microsoft, billions of US dollars, 2018 to the third quarter of 2026.",
+      "resources": [
+        "bigtech-capex-quarterly"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 360,
+        "transform": [
+          {
+            "calculate": "toNumber(datum.capex_usd) / 1e9",
+            "as": "bn"
+          }
+        ],
+        "mark": {
+          "type": "bar"
+        },
+        "encoding": {
+          "x": {
+            "field": "quarter",
+            "type": "ordinal",
+            "title": null,
+            "axis": {
+              "labelAngle": 0,
+              "labelExpr": "slice(datum.label, 5) === 'Q1' ? slice(datum.label, 0, 4) : ''"
+            }
+          },
+          "y": {
+            "field": "bn",
+            "type": "quantitative",
+            "title": "Capital spending ($ billion)",
+            "stack": "zero"
+          },
+          "color": {
+            "field": "company",
+            "type": "nominal",
+            "title": null,
+            "scale": {
+              "range": [
+                "#111827",
+                "#4c6a92",
+                "#8b929d",
+                "#c8ced6"
+              ]
+            }
+          },
+          "tooltip": [
+            {
+              "field": "quarter",
+              "title": "Quarter"
+            },
+            {
+              "field": "company",
+              "title": "Company"
+            },
+            {
+              "field": "bn",
+              "title": "$ billion",
+              "format": ".1f"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

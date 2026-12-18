@@ -1,0 +1,34 @@
+{
+  "retrieved": "2026-12-19",
+  "userAgent": "DataHub Research hello@datahub.io",
+  "files": [
+    {
+      "name": "alphabet.json",
+      "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001652044/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment.json",
+      "bytes": 19073,
+      "sha256": "baa3f1b8c8cb4c85e54a7990a70c0feeb834017658ca18525bca9768bffc7b8c",
+      "entity": "Alphabet Inc."
+    },
+    {
+      "name": "microsoft.json",
+      "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000789019/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment.json",
+      "bytes": 35280,
+      "sha256": "2a63b3699e93e391c691936a869087197a20f89ec3a0503cbe84d13c2bc36756",
+      "entity": "MICROSOFT CORP"
+    },
+    {
+      "name": "meta.json",
+      "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001326801/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment.json",
+      "bytes": 19785,
+      "sha256": "389927a37e2d9b0cc71f88af98379abc1e793a9ba74ae4eb08f36b10a3498a6b",
+      "entity": "Meta Platforms, Inc."
+    },
+    {
+      "name": "amazon.json",
+      "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001018724/us-gaap/PaymentsToAcquireProductiveAssets.json",
+      "bytes": 23963,
+      "sha256": "0dfad42ac2af2e13b19da250d5983928cc0c15587684f914b57ca2ef49a902c7",
+      "entity": "AMAZON.COM, INC."
+    }
+  ]
+}
