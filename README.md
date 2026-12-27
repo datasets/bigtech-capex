@@ -1,4 +1,4 @@
-What Alphabet, Amazon, Meta and Microsoft spend on data centres, servers and other property and equipment, every quarter since 2018. In the third quarter of 2026 they spent $202 billion, three times their spending in all of 2018. From the companies' cash flow statements in their SEC filings.
+Alphabet, Amazon, Meta and Microsoft spent $2.2 billion a day on data centres and equipment in the third quarter of 2026. That made $202 billion in three months, three times their spending in all of 2018. What the four spend on data centres, servers and other property and equipment, every quarter since 2018. From the companies' cash flow statements in their SEC filings.
 
 Updated weekly from SEC filings (see Upkeep).
 
